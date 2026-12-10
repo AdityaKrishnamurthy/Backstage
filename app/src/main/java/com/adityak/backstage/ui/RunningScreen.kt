@@ -40,6 +40,7 @@ import com.adityak.backstage.data.Access
 import com.adityak.backstage.data.Cleaner
 import com.adityak.backstage.data.Probe
 import com.adityak.backstage.data.Words
+import com.adityak.backstage.widget.Widgets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,7 +58,9 @@ fun RunningScreen(snackbar: SnackbarHostState, resumes: Int) {
 
     fun clear(pkgs: List<String>) = scope.launch {
         val running = list.orEmpty()
-        val n = withContext(Dispatchers.IO) { Cleaner.clear(ctx, pkgs) }
+        val n = withContext(Dispatchers.IO) {
+            Cleaner.clear(ctx, pkgs).also { Widgets.refreshAll(ctx) }
+        }
         val kept = running.count { it.meta.pkg in pkgs && it.act.serviceRunning }
         selected = emptySet()
         reload++

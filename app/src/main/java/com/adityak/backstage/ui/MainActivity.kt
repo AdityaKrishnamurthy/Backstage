@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.DataUsage
 import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -46,8 +47,10 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.adityak.backstage.data.Access
 import com.adityak.backstage.data.Fmt
 import com.adityak.backstage.data.Probe
+import com.adityak.backstage.widget.Widgets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.concurrent.thread
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,12 +59,19 @@ class MainActivity : ComponentActivity() {
         setContent { BackstageTheme { App() } }
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Leave the widgets showing what the app last saw.
+        val ctx = applicationContext
+        thread(name = "widgets") { Widgets.refreshAll(ctx) }
+    }
 }
 
 private enum class Tab(val label: String, val icon: ImageVector) {
     Running("Running", Icons.Outlined.Layers),
     Apps("Apps", Icons.Outlined.Apps),
     Data("Data", Icons.Outlined.DataUsage),
+    Widgets("Widgets", Icons.Outlined.Widgets),
 }
 
 @Composable
@@ -92,13 +102,14 @@ private fun App() {
     ) { pad ->
         Column(Modifier.fillMaxSize().padding(pad)) {
             Header(resumes)
-            if (!access) {
+            if (!access && tab != Tab.Widgets) {
                 AccessCard()
             } else {
                 when (tab) {
                     Tab.Running -> RunningScreen(snackbar, resumes)
                     Tab.Apps -> AppsScreen(resumes)
                     Tab.Data -> DataScreen(resumes)
+                    Tab.Widgets -> WidgetsScreen(snackbar)
                 }
             }
         }

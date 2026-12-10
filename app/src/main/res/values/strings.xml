@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Backstage</string>
+    <string name="w_small">Background count</string>
+    <string name="w_small_desc">How many apps are in the background, with a one-tap clear.</string>
+    <string name="w_medium">Background apps</string>
+    <string name="w_medium_desc">The apps still in the background. Clear one or all.</string>
+    <string name="w_large">Backstage overview</string>
+    <string name="w_large_desc">Background apps with storage, battery and today\'s data.</string>
+    <string name="w_net">Data usage</string>
+    <string name="w_net_desc">Network use over 24 hours, 7 or 30 days, or 12 months.</string>
+    <string name="w_clear_all">Clear all</string>
+    <string name="w_loading">Loading…</string>
+    <string name="w_grant">Tap to allow usage access</string>
 </resources>
